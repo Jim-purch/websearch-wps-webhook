@@ -216,23 +216,23 @@ export function MCPConfigDrawer({ isOpen, onClose, tokens }: MCPConfigDrawerProp
                                 {copySuccess ? '✅ 已复制' : '📋 复制代码'}
                             </button>
                         </div>
-                        <div className="flex-1 bg-black/30 rounded-xl border border-[var(--border)] overflow-hidden font-mono text-sm">
+                        <div className="flex-1 bg-[#0f172a] rounded-xl border border-slate-700 overflow-hidden font-mono text-sm shadow-inner">
                             <textarea
                                 readOnly
                                 value={configJson}
-                                className="w-full h-full p-4 bg-transparent outline-none resize-none text-gray-300"
+                                className="w-full h-full p-4 bg-transparent outline-none resize-none text-[#e2e8f0] selection:bg-blue-500/30"
                             />
                         </div>
                     </section>
 
-                    <div className="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl">
-                        <h4 className="flex items-center gap-2 text-blue-400 font-medium text-sm mb-2">
+                    <div className="bg-blue-500/10 border border-blue-500/25 p-4 rounded-xl">
+                        <h4 className="flex items-center gap-2 text-[var(--primary)] font-medium text-sm mb-2">
                             <span>💡</span> 使用说明
                         </h4>
-                        <ul className="text-xs text-blue-300/80 space-y-1.5 list-disc pl-4">
+                        <ul className="text-xs text-[var(--text-secondary)] space-y-1.5 list-disc pl-4">
                             <li>复制上述 JSON 到您的 Claude Desktop 配置文件中 (claude_desktop_config.json)。</li>
-                            <li>配置完成后，可以通过 <code className="text-blue-200">list_configs</code> 工具查看所有可用配置。</li>
-                            <li>通过 <code className="text-blue-200">tokenName</code> 参数指定使用哪个配置（默认为第一个）。</li>
+                            <li>配置完成后，可以通过 <code>list_configs</code> 工具查看所有可用配置。</li>
+                            <li>通过 <code>tokenName</code> 参数指定使用哪个配置（默认为第一个）。</li>
                         </ul>
                     </div>
                 </div>
