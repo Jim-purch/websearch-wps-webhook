@@ -11,6 +11,7 @@ Manage and share your cloud spreadsheet (WPS / Google Sheets) script tokens, wit
 
 ## 目录 / Table of Contents
 
+- [在线体验 / Live Demo](#在线体验--live-demo)
 - [功能 / Features](#功能--features)
 - [技术栈 / Tech Stack](#技术栈--tech-stack)
 - [快速开始 / Getting Started](#快速开始--getting-started)
@@ -19,6 +20,19 @@ Manage and share your cloud spreadsheet (WPS / Google Sheets) script tokens, wit
 - [AirScript 脚本模板 / AirScript Templates](#airscript-脚本模板--airscript-templates)
 - [项目结构 / Project Structure](#项目结构--project-structure)
 - [部署 / Deployment](#部署--deployment)
+
+---
+
+## 在线体验 / Live Demo
+
+无需注册或配置数据库，直接进入公开交互式演示沙盒体验核心功能：  
+No sign-up or database setup required — try the interactive demo sandbox directly:
+
+👉 **[https://websearch-wps-webhook.vercel.app/demo](https://websearch-wps-webhook.vercel.app/demo)**
+
+- **内置模拟双平台数据源**：预设 WPS 智能表格（汽配报价主表）与 Google Sheets（海外仓实时库存表）模拟数据集。
+- **跨表多条件 AND 搜索 & 批量件号搜索**：支持 `Contains` / `Equals` / `BeginWith`、标点过滤、未查找到占位行展示、列显示控制与一键导出 `.xlsx`。
+- **一键生成 MCP 配置**：实时预览并复制 `jim-wps-mcp-server` 所需的 `WPS_CONFIG` JSON。
 
 ---
 
@@ -174,6 +188,7 @@ src/
 │   │   ├── part-search/    # 件号搜索 / Part search
 │   │   ├── profile/        # 个人资料 / Profile
 │   │   └── shares/         # 分享管理 / Share management
+│   ├── demo/               # 公开交互式演示沙盒 / Public interactive demo sandbox
 │   ├── login/ register/    # 登录 / 注册 / Login / Register
 │   └── shares/[code]/      # 公开分享领取 / Public share claim
 ├── components/

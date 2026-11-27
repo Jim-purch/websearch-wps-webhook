@@ -93,8 +93,22 @@ export default function LoginPage() {
                     </button>
                 </form>
 
+                {/* 免登录交互式演示入口 */}
+                <div className="mt-6 pt-6 border-t border-[var(--border)]">
+                    <Link
+                        href="/demo"
+                        className="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#f59e0b] via-[#ec4899] to-[#667eea] hover:opacity-95 hover:-translate-y-0.5 transition-all shadow-lg shadow-[#667eea]/25 flex items-center justify-center gap-2 text-center"
+                    >
+                        <span>✨</span>
+                        <span>免登录在线体验 / Try Interactive Demo</span>
+                    </Link>
+                    <p className="text-xs text-center text-[var(--text-muted)] mt-2">
+                        内置模拟云表格数据，零配置体验跨表搜索、Excel 导出与 MCP 配置生成
+                    </p>
+                </div>
+
                 {/* 注册链接 */}
-                <p className="text-center text-[var(--text-muted)] mt-6">
+                <p className="text-center text-[var(--text-muted)] mt-5">
                     还没有账户？{' '}
                     <Link href="/register" className="text-[#667eea] hover:underline font-medium">
                         立即注册

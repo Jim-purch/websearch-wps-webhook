@@ -6,6 +6,13 @@ export async function updateSession(request: NextRequest) {
         request,
     })
 
+    const pathname = request.nextUrl.pathname
+
+    // 公开演示沙盒路由：完全免登录、免 Supabase 会话检查，不影响受保护路由认证
+    if (pathname === '/demo' || pathname.startsWith('/demo/')) {
+        return supabaseResponse
+    }
+
     const supabase = createServerClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -32,11 +39,9 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser()
 
-    const pathname = request.nextUrl.pathname
-
     // 公开路由，无需认证
-    const publicRoutes = ['/', '/login', '/register', '/auth/callback', '/shares']
-    const isPublicRoute = publicRoutes.some(route => pathname === route || pathname.startsWith('/shares/'))
+    const publicRoutes = ['/', '/login', '/register', '/auth/callback', '/shares', '/demo']
+    const isPublicRoute = publicRoutes.some(route => pathname === route || pathname.startsWith('/shares/') || pathname.startsWith('/demo/'))
 
     // 如果用户未登录且访问受保护路由
     if (!user && !isPublicRoute) {
